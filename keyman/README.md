@@ -2,12 +2,16 @@
 iPhone/iPad용 3×10 격자 자판. 기존 QMK는 변경하지 않는다. BASE, LOWER, RAISE의 문자 위치를 옮긴 초기 버전.
 
 ## 빌드
-Mac에서 Node.js 설치 후 저장소 루트에서:
+Mac에서 최초 한 번, 저장소 루트에서:
 ```sh
+brew install node
 npm install -g @keymanapp/kmc@18
-bash keyman/build.sh
+bash setup.sh
 ```
-생성된 `keyman/build/hazen_grid.kmp`를 AirDrop 또는 iCloud Drive로 iPhone에 전송. Keyman 설정에서 파일 설치를 선택하고, iOS 설정 → 일반 → 키보드 → 키보드 → 새로운 키보드 추가에서 Keyman을 활성화.
+이후 터미널 어디에서든 `keebman`을 실행하면 `~/Downloads/hazen_grid.kmp`에 저장된다. 기존 파일은 빌드 성공 후 덮어쓴다. `~/.local/bin`이 PATH에 있어야 한다 (`keebuild`와 동일).
+
+직접 빌드하려면 `bash keyman/build.sh`를 실행한다.
+생성된 KMP 파일을 AirDrop 또는 iCloud Drive로 iPhone에 전송. Keyman 설정에서 파일 설치를 선택하고, iOS 설정 → 일반 → 키보드 → 키보드 → 새로운 키보드 추가에서 Keyman을 활성화.
 
 ## 기능
 - BASE: 기존 영어 26자, 홈 행 Space, ^, @, 한/영 전환. 한글은 같은 영문 키에 두벌식 자모 대응.

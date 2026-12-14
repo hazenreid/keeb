@@ -12,3 +12,4 @@ mkdir -p ~/.local/bin
 
 link_file bin/edit.sh ~/.local/bin/keebedit
 link_file bin/build.sh ~/.local/bin/keebuild
+link_file bin/man.sh ~/.local/bin/keebman
