@@ -1,0 +1,22 @@
+# Hazen Grid (Keyman)
+iPhone/iPad용 3×10 격자 자판. 기존 QMK는 변경하지 않는다. BASE, LOWER, RAISE의 문자 위치를 옮긴 초기 버전.
+
+## 빌드
+Mac에서 Node.js 설치 후 저장소 루트에서:
+```sh
+npm install -g @keymanapp/kmc@18
+bash keyman/build.sh
+```
+생성된 `keyman/build/hazen_grid.kmp`를 AirDrop 또는 iCloud Drive로 iPhone에 전송. Keyman 설정에서 파일 설치를 선택하고, iOS 설정 → 일반 → 키보드 → 키보드 → 새로운 키보드 추가에서 Keyman을 활성화.
+
+## 기능
+- BASE: 기존 영어 26자, 홈 행 Space, ^, @, 한/영 전환. 한글은 같은 영문 키에 두벌식 자모 대응.
+- Shift: 한 번 입력 후 BASE 복귀. 쌍자음, ㅒ/ㅖ 지원.
+- 123 / #+=: 원래 LOWER / RAISE 문자 위치. 한 번 입력 후 해당 언어 BASE 복귀. 버튼 길게 누르면 고정 레이어 선택. ABC로 복귀.
+- 하단: 지구본, Shift, 123, #+=, Backspace, Enter. 숫자 층에서는 원래 Backspace/Enter 위치와 하단 Space/한영 전환.
+- 시스템 탐색, ADJUST, 동적 매크로, Ctrl/Alt/Cmd, 자동완성은 미구현. 원본 키맵을 바꾸면 터치 레이아웃도 별도로 수정해야 함.
+
+## 검증
+생성 시 행 너비, 키 ID 중복, 레이어 참조 검사. Keyman 컴파일 및 iPhone 입력 검증은 별도 필요. 설치 후 한글, 값, 읽어, 괜찮아, 조합 중 Backspace, 한/영 전환, 숫자/기호 원샷 복귀를 테스트할 것.
+
+한글 규칙: [korean_dubeolsik](https://github.com/keymanapp/keyboards/tree/master/experimental/k/korean_dubeolsik), cathaylab, MIT (원본 blob 798bd59a1aeca6fb9bd952374e21505161933239). 기존 자동 레이어 전환 제거. LICENSE.md에 원본 고지 포함.
