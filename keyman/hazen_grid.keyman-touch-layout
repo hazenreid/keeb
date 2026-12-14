@@ -625,9 +625,9 @@
               },
               {
                 "id": "T_NUM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "default",
+                "nextlayer": "en_numlock",
                 "width": 150
               },
               {
@@ -1070,9 +1070,9 @@
               },
               {
                 "id": "T_SYM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "default",
+                "nextlayer": "en_symlock",
                 "width": 150
               },
               {
@@ -1934,9 +1934,9 @@
               },
               {
                 "id": "T_NUM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "ko",
+                "nextlayer": "ko_numlock",
                 "width": 150
               },
               {
@@ -2379,9 +2379,9 @@
               },
               {
                 "id": "T_SYM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "ko",
+                "nextlayer": "ko_symlock",
                 "width": 150
               },
               {
@@ -3222,9 +3222,9 @@
               },
               {
                 "id": "T_NUM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "default",
+                "nextlayer": "en_numlock",
                 "width": 150
               },
               {
@@ -3667,9 +3667,9 @@
               },
               {
                 "id": "T_SYM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "default",
+                "nextlayer": "en_symlock",
                 "width": 150
               },
               {
@@ -4531,9 +4531,9 @@
               },
               {
                 "id": "T_NUM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "ko",
+                "nextlayer": "ko_numlock",
                 "width": 150
               },
               {
@@ -4976,9 +4976,9 @@
               },
               {
                 "id": "T_SYM",
-                "text": "ABC",
+                "text": "Lock",
                 "sp": 1,
-                "nextlayer": "ko",
+                "nextlayer": "ko_symlock",
                 "width": 150
               },
               {
