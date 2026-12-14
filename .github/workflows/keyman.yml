@@ -1,0 +1,28 @@
+name: Build Keyman keyboard
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'keyman/**'
+      - '.github/workflows/keyman.yml'
+  pull_request:
+    paths:
+      - 'keyman/**'
+      - '.github/workflows/keyman.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g @keymanapp/kmc@18
+      - run: bash keyman/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hazen-grid
+          path: keyman/build/hazen_grid.kmp
+          if-no-files-found: error
