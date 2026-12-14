@@ -1,0 +1,80 @@
+/* iOS-inspired skin for Hazen Grid. Keyman still owns key geometry,
+   touch targets and native SpecialOSK glyphs. No external font assets. */
+:is(.phone, .tablet).ios {
+  --hg-bg: #d1d4db;
+  --hg-key: #fff;
+  --hg-fn: #aab0bb;
+  --hg-fg: #171717;
+  --hg-shadow: #9a9da5;
+  --hg-active: #8f97a4;
+  --hg-pressed: #bcc2cc;
+  --hg-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :is(.phone, .tablet).ios {
+    --hg-bg: #252527;
+    --hg-key: #626266;
+    --hg-fn: #414145;
+    --hg-fg: #fff;
+    --hg-shadow: #171719;
+    --hg-active: #85858b;
+    --hg-pressed: #838388;
+  }
+}
+
+/* Background, key surfaces and shallow bottom shadow. */
+:is(.phone, .tablet).ios.kmw-osk-frame,
+:is(.phone, .tablet).ios .kmw-key-layer-group,
+:is(.phone, .tablet).ios .kmw-banner-bar {
+  background-color: var(--hg-bg) !important;
+}
+:is(.phone, .tablet).ios .kmw-key:not(.kmw-key-hidden):not(.kmw-key-blank) {
+  border-color: transparent !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 0 var(--hg-shadow) !important;
+  color: var(--hg-fg) !important;
+}
+:is(.phone, .tablet).ios .kmw-key.kmw-key-default,
+:is(.phone, .tablet).ios .kmw-key.kmw-spacebar {
+  background-color: var(--hg-key) !important;
+}
+:is(.phone, .tablet).ios .kmw-key:is(.kmw-key-shift, .kmw-key-special),
+:is(.phone, .tablet).ios .kmw-key:is([id*="-T_LANG"], [id*="-T_NUM"], [id*="-T_SYM"], [id*="-T_SHIFT"], [id*="-K_BKSP"], [id*="-K_ENTER"], [id*="-K_LOPT"]) {
+  background-color: var(--hg-fn) !important;
+}
+:is(.phone, .tablet).ios .kmw-key:is(.kmw-key-shift-on, .kmw-key-special-on),
+:is(.phone, .tablet).ios .kmw-key:is([id*="_shift-T_SHIFT"]) {
+  background-color: var(--hg-active) !important;
+}
+:is(.phone, .tablet).ios .kmw-key.kmw-key-touched {
+  background-color: var(--hg-pressed) !important;
+}
+
+/* Ordinary letters and symbols use the system font, not the Keyman font.
+   Leave *Shift*, *BkSp*, *Menu*, *Enter* and *Sp* glyphs in SpecialOSK. */
+:is(.phone, .tablet).ios .kmw-key.kmw-key-default:not([id*="-K_SPACE"]) .kmw-key-text {
+  font-family: var(--hg-font) !important;
+  font-weight: 400 !important;
+  font-size: 0.98em !important;
+  color: inherit !important;
+}
+:is(.phone, .tablet).ios .kmw-key:is([id*="-T_LANG"], [id*="-T_NUM"], [id*="-T_SYM"]) .kmw-key-text {
+  font-family: var(--hg-font) !important;
+  font-weight: 400 !important;
+  font-size: 0.92em !important;
+  color: inherit !important;
+}
+:is(.phone, .tablet).ios .kmw-key:is([id*="-K_SPACE"], [id*="-K_BKSP"], [id*="-K_ENTER"], [id*="-K_LOPT"], [id*="-T_SHIFT"]) .kmw-key-text {
+  color: inherit !important;
+}
+:is(.phone, .tablet).ios .kmw-spacebar-caption {
+  font-family: var(--hg-font) !important;
+  color: var(--hg-fg) !important;
+  opacity: 0.65;
+}
+/* Keep intentionally empty LOWER slots empty. */
+:is(.phone, .tablet).ios .kmw-key:is(.kmw-key-hidden, .kmw-key-blank, [id*="-T_GAP_"]) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}

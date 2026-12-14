@@ -2,12 +2,12 @@
 <Package>
 <System><KeymanDeveloperVersion>18.0</KeymanDeveloperVersion><FileVersion>7.0</FileVersion></System>
 <Options><FollowKeyboardVersion/></Options>
-<Info><Name URL="">Hazen Grid</Name><Copyright URL="">Copyright © 2025 cathaylab (Hangul rules)</Copyright><Author URL="">Hazen Reid / cathaylab</Author><Description URL="">3x10 English and Korean keyboard</Description><Version URL="">0.1</Version></Info>
+<Info><Name URL="">Hazen Grid</Name><Copyright URL="">Copyright © 2025 cathaylab (Hangul rules)</Copyright><Author URL="">Hazen Reid / cathaylab</Author><Description URL="">3x10 English and Korean keyboard</Description><Version URL="">0.2</Version></Info>
 <Files>
 <File><Name>build/hazen_grid.kmx</Name><Description></Description><CopyLocation>0</CopyLocation><FileType>.kmx</FileType></File>
 <File><Name>build/hazen_grid.js</Name><Description></Description><CopyLocation>0</CopyLocation><FileType>.js</FileType></File>
 <File><Name>LICENSE.md</Name><Description></Description><CopyLocation>0</CopyLocation><FileType>.md</FileType></File>
 </Files>
-<Keyboards><Keyboard><Name>Hazen Grid</Name><ID>hazen_grid</ID><Version>0.1</Version><Languages><Language ID="ko">Korean</Language><Language ID="en">English</Language></Languages></Keyboard></Keyboards>
+<Keyboards><Keyboard><Name>Hazen Grid</Name><ID>hazen_grid</ID><Version>0.2</Version><Languages><Language ID="ko">Korean</Language><Language ID="en">English</Language></Languages></Keyboard></Keyboards>
 <Strings/>
 </Package>

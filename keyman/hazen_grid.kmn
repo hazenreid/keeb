@@ -3,9 +3,10 @@ c Hangul rules copyright (c) 2025 cathaylab. See LICENSE.md.
 store(&VERSION) '16.0'
 store(&NAME) 'Hazen Grid'
 store(&COPYRIGHT) 'Copyright (c) 2025 cathaylab'
-store(&KEYBOARDVERSION) '0.1'
+store(&KEYBOARDVERSION) '0.2'
 store(&TARGETS) 'any'
 store(&LAYOUTFILE) 'hazen_grid.keyman-touch-layout'
+store(&KMW_EMBEDCSS) 'ios-style.css'
 
 begin Unicode > use(main)
 
