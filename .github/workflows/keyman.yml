@@ -24,5 +24,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: hazen-grid
-          path: keyman/build/hazen_grid.kmp
+          path: |
+            keyman/build/hazen_grid.kmp
+            keyman/build/hazenreid.ko.bilingual.model.kmp
           if-no-files-found: error

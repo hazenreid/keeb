@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System><KeymanDeveloperVersion>18.0</KeymanDeveloperVersion><FileVersion>12.0</FileVersion></System>
+  <Options><LicenseFile>MODEL-LICENSE.md</LicenseFile></Options>
+  <Info>
+    <Name>Hazen Grid Korean + English Dictionary</Name>
+    <Copyright>FrequencyWords contributors (CC BY-SA 4.0)</Copyright>
+    <Author>Hazen Reid / Hermit Dave</Author>
+    <Version>1.0</Version>
+    <Description>Bilingual word prediction for Hazen Grid</Description>
+  </Info>
+  <Files>
+    <File><Name>build/hazenreid.ko.bilingual.model.js</Name><Description>Lexical model</Description><CopyLocation>0</CopyLocation><FileType>.model.js</FileType></File>
+    <File><Name>MODEL-LICENSE.md</Name><Description>Dictionary attribution and license</Description><CopyLocation>0</CopyLocation><FileType>.md</FileType></File>
+  </Files>
+  <LexicalModels>
+    <LexicalModel><Name>Hazen Grid Korean + English Dictionary</Name><ID>hazenreid.ko.bilingual</ID>
+      <Languages><Language ID="ko">Korean</Language><Language ID="en">English</Language></Languages>
+    </LexicalModel>
+  </LexicalModels>
+</Package>
