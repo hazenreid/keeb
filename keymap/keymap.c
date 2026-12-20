@@ -4,6 +4,7 @@
 enum my_layers {
 	_BASE,
 	_HANGUL,
+	_PRACTICE,
 	_LOWER,
 	_RAISE,
 	_ADJUST,
@@ -26,7 +27,7 @@ enum cham_keycodes {
     CH_Q = SAFE_RANGE, CH_W, CH_E, CH_R, CH_T, CH_Y, CH_U, CH_I, CH_O, CH_P,
     CH_A, CH_S, CH_D, CH_F, CH_G, CH_H, CH_J, CH_K, CH_SEMI,
     CH_Z, CH_X, CH_C, CH_V, CH_B, CH_N, CH_M, CH_COMMA, CH_DOT, CH_SLASH,
-    CH_LANG, CH_SYNC,
+    CH_LANG, CH_SYNC, CH_PRACTICE,
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -46,6 +47,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
             _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
             ),
 
+    // taja raw-position mode. No firmware composition or synthetic taps.
+    // The literal QWERTY keycodes identify the 29 Hangul positions.
+    [_PRACTICE] = LAYOUT(
+            KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
+            KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_J,    KC_K,    KC_SPC,  KC_SCLN,
+            KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_CIRC, KC_AT,   KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,
+            _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
+            ),
+
 	[_LOWER] = LAYOUT(
 			KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______,                   KC_SLSH, KC_7,    KC_8,    KC_9,    KC_MINS,
 			KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, DM_PLY2,                   KC_ASTR, KC_4,    KC_5,    KC_6,    KC_PLUS,
@@ -57,7 +67,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			KC_BSLS, KC_LCBR, KC_RCBR, KC_SLSH, KC_GRV,                    KC_PERC, KC_PIPE, KC_AMPR, KC_ASTR, KC_QUES,
 			KC_LT,   KC_LPRN, KC_RPRN, KC_SCLN, KC_HASH,                   KC_DLR,  KC_COLN, KC_COMM, KC_UNDS, KC_GT,
 			KC_EXLM, KC_MINS, KC_EQL,  KC_DOT,  KC_PLUS, _______, _______, KC_TILD, KC_DQT,  KC_LBRC, KC_RBRC, KC_QUOT,
-			_______, _______, _______, _______, ADJUST,  _______, _______, _______, _______, _______, _______, _______
+			_______, _______, _______, _______, ADJUST,  _______, CH_PRACTICE, _______, _______, _______, _______, _______
 			),
 
 	[_ADJUST] = LAYOUT(
@@ -145,21 +155,42 @@ static bool cham_modifier_or_layer(uint16_t keycode) {
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     bool pressed = record->event.pressed;
-    if (keycode == CH_LANG || keycode == CH_SYNC) {
+    if (keycode == CH_LANG || keycode == CH_SYNC || keycode == CH_PRACTICE) {
         if (pressed) {
-            // Sync is for host input-source changes made outside this keyboard.
-            // Discard a pending onset on Sync rather than send it into the
-            // possibly wrong host input source.
-            if (keycode == CH_LANG) cham_boundary();
-            else cham_reset(&cham);
+            const bool korean = layer_state_is(_HANGUL);
+            const bool practice = layer_state_is(_PRACTICE);
+            // SYNC deliberately discards pending input if the host may be in
+            // a different input source. Other transitions finish it first.
+            if (keycode == CH_SYNC) cham_reset(&cham);
+            else cham_boundary();
             cham_consumed_backspace = false;
             caps_word_off();
-            layer_invert(_HANGUL);
-            if (keycode == CH_LANG) {
+
+            bool switch_host = false;
+            if (keycode == CH_PRACTICE) {
+                // Practice always needs the host's English input source.
+                reset_oneshot_layer();
+                layer_off(_HANGUL);
+                if (practice) layer_off(_PRACTICE);
+                else layer_on(_PRACTICE);
+                switch_host = korean;
+            } else if (keycode == CH_LANG) {
+                // LANG also provides a one-key escape from practice to Korean.
+                layer_off(_PRACTICE);
+                if (korean) layer_off(_HANGUL);
+                else layer_on(_HANGUL);
+                switch_host = true;
+            } else {
+                // From practice, SYNC only exits to English; otherwise toggle
+                // the firmware's Hangul state to match the host.
+                layer_off(_PRACTICE);
+                if (!practice) layer_invert(_HANGUL);
+            }
+
+            if (switch_host) {
                 cham_mods_t mods = cham_unmod();
                 cham_tap(CHAM_LANG_KEY);
                 cham_restore(mods, false);
-                // Give the host input source a moment to switch.
                 wait_ms(40);
             }
         }

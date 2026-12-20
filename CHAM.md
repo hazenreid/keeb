@@ -95,3 +95,20 @@ The test checks all 11,172 modern syllables, adjacent syllable sequences, v18
 convenience finals, standalone inputs, and Backspace. It simulates the
 canonical two-set keystroke stream, not a real OS IME. Flash and test in a
 plain text editor before relying on it for real work.
+
+## taja practice mode
+
+Use the paired taja version that supports `--lang cham`. **Tap RAISE, then
+SYNC** to enter/leave the raw-position practice layer. Entering from Hangul
+switches the host to English via the normal language shortcut; entering from
+English does not switch the host. Leaving returns to normal English. LANG
+leaves practice and switches to normal Hangul; SYNC alone exits to English
+without switching the host.
+
+All 29 Hangul positions send ordinary unmodified QWERTY position keycodes
+(`qwertyuiop`, `asdfghjk ;`, `zxcvbnm,./`), with the same physical Space,
+navigation and symbol layers. The terminal must use a US/QWERTY English input
+source; the practice mode does not use the Hangul composer. This prevents
+synthetic conversions from distorting per-key timings. The physical right
+semicolon, comma, period, and slash are raw identifiers, not the letters
+printed on the custom English layout. Escape via LOWER to exit taja.

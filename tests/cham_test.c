@@ -37,7 +37,7 @@ static const char *initial_pos[] = {"k","jk","m","i","ji","o","u",";","j;",",","
 static const char *initial_two[] = {"r","R","s","e","E","f","a","q","Q","t","T","d","w","W","c","z","x","v","g"};
 static const char *vowel_pos[] = {"f","s","b","x","v","e","t","z","g","of","os","od","a","r",".v",".e",".d","q","c","w","d"};
 static const char *vowel_two[] = {"k","o","i","O","j","p","u","P","h","hk","ho","hl","y","n","nj","np","nl","b","m","ml","l"};
-static const char *final_pos[] = {"","e","ee","ex","s","sv","sc","f","w","we","wa","wz","wx","wr","wg","wc","a","z","zx","x","q","d","v","t","ez","r","g","c"};
+static const char *final_pos[] = {"","e","ea","ex","s","sv","sc","f","w","we","wa","wz","wx","wr","wg","wc","a","z","zx","x","q","d","v","t","ez","r","g","c"};
 static const char *final_two[] = {"","r","R","rt","s","sw","sg","e","f","fr","fa","fq","ft","fx","fv","fg","a","q","qt","t","T","d","w","c","z","x","v","g"};
 
 static void syllable(cham_t *s, int i, int v, int f) {
@@ -75,7 +75,7 @@ int main(void) {
     }
     // All v18 final convenience pairs; standard two-set output after rewrite.
     struct { const char *pos, *out; } cases[] = {
-        {"kfea","rkR"},{"kfeq","rkrt"},{"kfxe","rkrt"},
+        {"kfee","rkR"},{"kfea","rkR"},{"kfeq","rkrt"},{"kfxe","rkrt"},
         {"kfes","rksw"},{"kfvs","rksw"},{"kfsd","rksg"},
         {"kfds","rksg"},{"kfcs","rksg"},{"kfew","rkfr"},
         {"kfaw","rkfa"},{"kfsa","rkfq"},{"kfas","rkfq"},
