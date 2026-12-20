@@ -209,8 +209,9 @@ static void cham_dual(cham_t *s, uint8_t v, uint8_t f) {
     cham_vowel(s, v, false);
 }
 
-// One call per physical key press, using conventional QWERTY positions.
-// The Atreus adaptation moves the original 'l' (ㅅ) to comma.
+// One call per physical key press, using logical source-position identifiers.
+// keymap.c translates the mirrored physical layout to these original IDs.
+// The logical comma ID represents initial ㅅ.
 static void cham_key(cham_t *s, char pos, bool shift) {
     switch (pos) {
         case 'q': cham_dual(s,V_YU,F_SS); break;

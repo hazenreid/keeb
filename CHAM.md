@@ -32,28 +32,32 @@ actual Korean input-source shortcut (not a Unicode input method).
 
 ## Hangul positions
 
-The following table uses **physical positions**, not the custom English labels.
-For the left side, entries are vowel / final. On the right, entries are initial;
-parentheses denote a compound-vowel prefix.
+The new layout is mirrored and optimized, using **physical positions** rather
+than the custom English labels. The left-hand group contains initial roles and
+auxiliary compound-vowel prefixes; the right-hand group contains vowel/final
+pairs. The infrequent ㅠ/ㅆ key is the only additional cross-hand exception.
+The original ㅑ/ㅋ shared key remains shared.
 
 ```
-  ㅠ/ㅆ  ㅢ/ㄹ  ㅔ/ㄱ  ㅜ/ㅌ  ㅕ/ㅊ       ㅊ      ㅁ      ㄷ      ㄹ(ㅗ)  ㅌ
-  ㅛ/ㅁ  ㅐ/ㄴ  ㅣ/ㅇ  ㅏ/ㄷ  ㅗ/ㅍ       ㅎ      ㅇ      ㄱ      SPACE  ㅂ
-  ㅖ/ㅂ  ㅒ/ㅅ  ㅡ/ㅎ  ㅓ/ㅈ  ㅑ/ㅋ  ^ @  ㅈ      ㄴ      ㅅ      .(ㅜ)  ㅍ
-  GUI    ALT    CTRL   SHIFT  LOWER LANG SYNC RAISE SHIFT  CTRL   ALT    GUI
+  ㅌ  ㄹ/ㅗ  ㄷ  ㅁ  ㅊ        ㅓ/ㅈ  ㅜ/ㅌ  ㅢ/ㄹ  ㅔ/ㄱ  ㅒ/ㅅ
+  ㅂ  ㅅ  ㄱ  ㅇ  ㅎ        ㅗ/ㅍ  ㅏ/ㄷ  ㅣ/ㅇ  SPACE  ㅛ/ㅁ
+  ./ㅜ  ㅈ  ㅠ/ㅆ  ㄴ  ㅍ    ^ @    ㅡ/ㅎ  ㅕ/ㅊ  ㅑ/ㅋ  ㅐ/ㄴ  ㅖ/ㅂ
+  GUI ALT CTRL SHIFT LOWER LANG SYNC RAISE SHIFT CTRL ALT GUI
 ```
 
-The original QWERTY L position (initial ㅅ) is now Space; initial ㅅ is moved to
-the original comma position (English K on this Atreus).
+Space remains at physical QWERTY L. Initial ㅅ is at physical S and ㅠ/ㅆ at
+physical C. Both center symbol keys (^ and @) stay in their previous places.
+No new modifier, layer or extra physical key is needed for canonical modern
+syllables.
 
-- Press an initial first, then a vowel, then a left-hand key for a final.
-- The physical B position gives ㅑ after an initial, otherwise initial ㅋ.
-- For ㅘ/ㅙ/ㅚ, use the right-hand ㄹ/ㅗ prefix then the corresponding left vowel
-  after the initial. For ㅝ/ㅞ/ㅟ, use the right-hand ./ㅜ prefix instead.
+- Press an initial first, then a vowel, then a vowel/final key for a final.
+- The physical comma position gives ㅑ after an initial, otherwise initial ㅋ.
+- For ㅘ/ㅙ/ㅚ, use the left-hand ㄹ/ㅗ prefix then the corresponding right vowel
+  after the initial. For ㅝ/ㅞ/ㅟ, use the left-hand ./ㅜ prefix instead.
 - Native tense initials: ㅇ+ㄱ=ㄲ, ㅇ+ㄷ=ㄸ, ㅇ+ㅂ=ㅃ, ㅇ+ㅅ=ㅆ, ㄱ+ㅅ=ㅉ.
   Repeated standard initials also work.
 - Standard compound finals and the v18 convenience combinations are supported
-  (e.g. ㄱ+ㅂ=ㅋ, ㄱ+ㅁ=ㄲ, ㄴ+ㅇ=ㄶ). Shift + physical B after a vowel is
+  (e.g. ㄱ+ㅂ=ㅋ, ㄱ+ㅁ=ㄲ, ㄴ+ㅇ=ㄶ). Shift + physical comma after a vowel is
   also final ㅋ.
 - This adaptation implements **modern Hangul**. The original v18 shifted
   Unicode punctuation and archaic jamo are not emulated; use existing symbol
@@ -89,16 +93,19 @@ From repository root:
 ```sh
 cc -std=c11 -Wall -Wextra -Werror tests/cham_test.c -o /tmp/cham-test
 /tmp/cham-test
+python3 tests/check_cham_layout.py
+# Optional cross-repository check:
+python3 tests/check_cham_layout.py /path/to/taja/src/cham.rs
 ```
 
-The test checks all 11,172 modern syllables, adjacent syllable sequences, v18
+The test checks all 11,172 modern syllables through both source and mirrored physical paths, adjacent syllable sequences, v18
 convenience finals, standalone inputs, and Backspace. It simulates the
 canonical two-set keystroke stream, not a real OS IME. Flash and test in a
 plain text editor before relying on it for real work.
 
 ## taja practice mode
 
-Use the paired taja version that supports `--lang cham`. **Tap RAISE, then
+Use the paired taja main version that supports the mirrored `--lang cham` layout. **Tap RAISE, then
 SYNC** to enter/leave the raw-position practice layer. Entering from Hangul
 switches the host to English via the normal language shortcut; entering from
 English does not switch the host. Leaving returns to normal English. LANG
@@ -111,4 +118,5 @@ navigation and symbol layers. The terminal must use a US/QWERTY English input
 source; the practice mode does not use the Hangul composer. This prevents
 synthetic conversions from distorting per-key timings. The physical right
 semicolon, comma, period, and slash are raw identifiers, not the letters
-printed on the custom English layout. Escape via LOWER to exit taja.
+printed on the custom English layout. The same raw layer works with the new
+mirrored taja mapping; its practice profile is stored separately from the old layout. Escape via LOWER to exit taja.

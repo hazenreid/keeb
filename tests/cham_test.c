@@ -32,13 +32,34 @@ static void expect(const char *expected) {
         abort();
     }
 }
-// Canonical physical positions, independent expected two-set sequences.
+// Canonical logical source positions, independent expected two-set sequences.
 static const char *initial_pos[] = {"k","jk","m","i","ji","o","u",";","j;",",","j,","j","n","k,","y","b","p","/","h"};
 static const char *initial_two[] = {"r","R","s","e","E","f","a","q","Q","t","T","d","w","W","c","z","x","v","g"};
 static const char *vowel_pos[] = {"f","s","b","x","v","e","t","z","g","of","os","od","a","r",".v",".e",".d","q","c","w","d"};
 static const char *vowel_two[] = {"k","o","i","O","j","p","u","P","h","hk","ho","hl","y","n","nj","np","nl","b","m","ml","l"};
 static const char *final_pos[] = {"","e","ea","ex","s","sv","sc","f","w","we","wa","wz","wx","wr","wg","wc","a","z","zx","x","q","d","v","t","ez","r","g","c"};
 static const char *final_two[] = {"","r","R","rt","s","sw","sg","e","f","fr","fa","fq","ft","fx","fv","fg","a","q","qt","t","T","d","w","c","z","x","v","g"};
+
+// Physical QWERTY positions for the new Atreus layer (Space at L).
+// The rows must match the CH_* order in keymap.c. No extra center key is a letter.
+static const char physical_grid[] = "qwertyuiopasdfghjkl;zxcvbnm,./";
+static const char mirror_grid[] = "poiuyvrwex;,kjhgfd_a.nqm/ctbsz";
+_Static_assert(sizeof physical_grid == sizeof mirror_grid, "grid size");
+static const char *initial_mirror[] = {"d","fd","v","e","fe","w","r","a","fa","s","fs","f","x","ds","t",",","q","b","g"};
+static const char *vowel_mirror[] = {"j",".",",","p","y","o","m","/","h","wj","w.","wk",";","u","zy","zo","zk","c","n","i","k"};
+static const char *final_mirror[] = {"","o","o;","op",".",".y",".n","j","i","io","i;","i/","ip","iu","ih","in",";","/","/p","p","c","k","y","m","o/","u","h","n"};
+static void type_mirror(cham_t *s, const char *positions) {
+    while (*positions) {
+        const char *p = strchr(physical_grid, *positions++);
+        assert(p && mirror_grid[p - physical_grid] != '_');
+        cham_key(s, mirror_grid[p - physical_grid], false);
+    }
+}
+static void mirror_syllable(cham_t *s, int i, int v, int f) {
+    type_mirror(s, initial_mirror[i]);
+    type_mirror(s, vowel_mirror[v]);
+    type_mirror(s, final_mirror[f]);
+}
 
 static void syllable(cham_t *s, int i, int v, int f) {
     type(s, initial_pos[i]);
@@ -60,6 +81,11 @@ int main(void) {
         cham_finish(&s);
         syllable_expected(expected,i,v,f);
         expect(expected);
+        // Same complete syllable through the newly mirrored physical positions.
+        cham_reset(&s); clear_output();
+        mirror_syllable(&s,i,v,f);
+        cham_finish(&s);
+        expect(expected);
         ++count;
         // Check a second syllable without a separator before and after each
         // of the 11,172 possible modern Hangul syllables.
@@ -71,6 +97,12 @@ int main(void) {
         syllable_expected(expected,0,0,1);
         syllable_expected(expected,i,v,f);
         syllable_expected(expected,0,0,0);
+        expect(expected);
+        cham_reset(&s); clear_output();
+        mirror_syllable(&s,0,0,1);
+        mirror_syllable(&s,i,v,f);
+        mirror_syllable(&s,0,0,0);
+        cham_finish(&s);
         expect(expected);
     }
     // All v18 final convenience pairs; standard two-set output after rewrite.
@@ -110,5 +142,5 @@ int main(void) {
     assert(cham_backspace(&s)); expect("d");
     cham_reset(&s); clear_output(); type(&s,"kfj"); cham_finish(&s); expect("rkd");
     cham_reset(&s); clear_output(); type(&s,"kf."); expect("rk.");
-    printf("PASS: %u syllables; boundary, convenience-pair and backspace tests\n", count);
+    printf("PASS: %u syllables; original and mirrored positions, boundaries, convenience-pair and backspace tests\n", count);
 }

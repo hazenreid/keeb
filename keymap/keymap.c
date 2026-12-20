@@ -38,12 +38,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			OS_LGUI, OS_LALT, OS_LCTL, OS_LSFT, LOWER,   CH_LANG, CH_SYNC, RAISE,   OS_LSFT, OS_RCTL, OS_RALT, OS_RGUI
 			),
 
-    // 참신세벌식 v18, adapted to these physical positions (not the English labels).
-    // Original l (ㅅ) -> comma; original Space position stays unchanged.
+    // Mirrored/optimized 참신세벌식 v18. CH_* identities are logical source
+    // positions for the unchanged composer. Space and center symbols stay put.
+    // Only the infrequent ㅠ/ㅆ key crosses the mirrored hand groups.
     [_HANGUL] = LAYOUT(
-            CH_Q,    CH_W,    CH_E,    CH_R,    CH_T,                      CH_Y,    CH_U,    CH_I,    CH_O,    CH_P,
-            CH_A,    CH_S,    CH_D,    CH_F,    CH_G,                      CH_H,    CH_J,    CH_K,    KC_SPC,  CH_SEMI,
-            CH_Z,    CH_X,    CH_C,    CH_V,    CH_B,    KC_CIRC, KC_AT,   CH_N,    CH_M,    CH_COMMA, CH_DOT, CH_SLASH,
+            CH_P    , CH_O    , CH_I    , CH_U    , CH_Y    ,                   CH_V    , CH_R    , CH_W    , CH_E    , CH_X,
+            CH_SEMI , CH_COMMA, CH_K    , CH_J    , CH_H    ,                   CH_G    , CH_F    , CH_D    , KC_SPC  , CH_A,
+            CH_DOT  , CH_N    , CH_Q    , CH_M    , CH_SLASH, KC_CIRC , KC_AT   , CH_C    , CH_T    , CH_B    , CH_S    , CH_Z,
             _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
             ),
 
@@ -78,12 +79,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			),
 };
 
-// Source positions and original English keycodes for Ctrl/Alt/GUI shortcuts.
+// Logical source positions and English keycodes at their new physical locations.
 static const char cham_positions[] PROGMEM = "qwertyuiopasdfghjk;zxcvbnm,./";
 static const uint16_t cham_shortcuts[] PROGMEM = {
-    KC_B, KC_U, KC_O, KC_F, KC_CIRC, KC_Z, KC_M, KC_L, KC_G, KC_V,
-    KC_R, KC_I, KC_E, KC_N, KC_NO, KC_J, KC_A, KC_T, KC_D,
-    KC_W, KC_X, KC_Y, KC_S, KC_AT, KC_Q, KC_H, KC_K, KC_C, KC_P
+    KC_Y, KC_L, KC_G, KC_M, KC_H, KC_CIRC, KC_F, KC_O, KC_U, KC_B,
+    KC_D, KC_C, KC_T, KC_A, KC_J, KC_NO, KC_N, KC_E, KC_R,
+    KC_P, KC_V, KC_Q, KC_Z, KC_K, KC_X, KC_S, KC_I, KC_W, KC_AT
 };
 _Static_assert(sizeof(cham_positions) - 1 == CH_SLASH - CH_Q + 1, "position table mismatch");
 _Static_assert(sizeof(cham_shortcuts) / sizeof(cham_shortcuts[0]) == CH_SLASH - CH_Q + 1, "shortcut table mismatch");
