@@ -13,11 +13,7 @@ enum my_layers {
 #define ADJUST   MO(_ADJUST)
 #define TMUX_ADJ LT(_ADJUST, KC_B) // tap: Ctrl+B (tmux prefix), hold: ADJUST
 #ifndef KO_LANG_KEY
-#ifdef CHAM_LANG_KEY
-#define KO_LANG_KEY CHAM_LANG_KEY // compatibility with previous configuration
-#else
 #define KO_LANG_KEY C(KC_SPC) // macOS: select previous input source
-#endif
 #endif
 #define TMUX     C(KC_B)
 

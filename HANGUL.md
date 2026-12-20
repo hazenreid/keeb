@@ -31,8 +31,7 @@ from the movement statistics.
 
 Select standard **Korean 두벌식** and US/QWERTY English in the OS. The firmware
 starts in English. On macOS, configure Ctrl+Space as the previous input
-source shortcut. Other platforms may define `KO_LANG_KEY` in config.h
-(`CHAM_LANG_KEY` remains a compatibility alias).
+source shortcut. Other platforms may define `KO_LANG_KEY` in config.h.
 
 - LANG toggles the firmware letter layout and sends the host shortcut.
 - LOWER → LANG (SYNC) toggles only the firmware layout if the host and keyboard disagree.
@@ -61,8 +60,6 @@ positions:
    Return to the aligned English state before using normal LANG to switch
    to Korean. Do not press LANG directly while practicing: it toggles both
    the OS input source and the firmware layout.
-
-The old `--lang cham` practice mode in taja is for older firmware only.
 
 ## Tests
 
