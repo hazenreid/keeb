@@ -1,4 +1,6 @@
-# 참신세벌식 (Atreus)
+# 참신세벌식 (Atreus) — legacy firmware
+
+> The current main keymap uses optimized native 두벌식 instead. See [HANGUL.md](HANGUL.md). The instructions below describe the archived Cham firmware at commit `1ef5356fbef40e0e51fffcc8fd6387141c6a09c0`, not the active keymap.
 
 Modern-Hangul adaptation of [참신세벌식 v18](https://doc9107.tistory.com/67)
 by 공빈 (소유), cross-checked against the public layout and combination tables

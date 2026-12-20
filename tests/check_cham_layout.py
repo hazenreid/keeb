@@ -6,6 +6,9 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 keymap = (root / "keymap/keymap.c").read_text()
+if "cham_shortcuts" not in keymap:
+    print("SKIP: legacy Cham firmware check (use commit 1ef5356f); current main uses tests/check_ko_layout.py")
+    sys.exit(0)
 test = (root / "tests/cham_test.c").read_text()
 
 def layer(name):
