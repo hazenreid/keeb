@@ -14,7 +14,9 @@ composer, synthetic Backspace, or Unicode input method is required.
 
 The two extra center keys remain unused. Space, ^, and @ are at the same
 physical positions in both English and Korean. LANG is restored to physical
-QWERTY G (left inner home column); SYNC is the inner right bottom key.
+QWERTY G (left inner home column); tap LOWER, then LANG at the same
+physical position for SYNC. The old bottom SYNC and separate practice mode
+are removed.
 Shift forms the usual tense consonants and ㅒ/ㅖ; compound vowels and finals
 are ordinary native two-set sequences.
 
@@ -33,21 +35,32 @@ source shortcut. Other platforms may define `KO_LANG_KEY` in config.h
 (`CHAM_LANG_KEY` remains a compatibility alias).
 
 - LANG toggles the firmware letter layout and sends the host shortcut.
-- SYNC toggles only the firmware layout if the host and keyboard disagree.
+- LOWER → LANG (SYNC) toggles only the firmware layout if the host and keyboard disagree.
 - Ctrl/Alt/GUI + letter uses the original English physical shortcut position.
 - Space, navigation, symbol layers, Shift+Backspace/Delete, and held
   key repeat work as normal QMK keys.
 
+## Dynamic macros
+
+The left inner column on LOWER and ADJUST has matching playback and recording
+positions:
+
+| Position | LOWER | ADJUST |
+| --- | --- | --- |
+| Top | Play 2 | Record 2 |
+| Home | SYNC | Stop recording |
+| Bottom | Play 1 | Record 1 |
+
 ## taja
 
-1. Run `taja --lang ko` (default optimized Atreus Korean layout).
-2. With two input sources configured, tap RAISE, then the right inner
-   SYNC key. Practice keeps the optimized Korean letter layer active while
-   selecting/keeping the host's English input source. This sends the exact
-   same canonical keycodes, without Korean composition.
-3. SYNC alone or RAISE → SYNC exits to English. LANG exits practice to
-   normal Korean mode. Like any firmware language toggle, align the host
-   first if its input source was changed externally.
+1. Start with both the keyboard layout and OS input source in English.
+2. Tap LOWER, then LANG (SYNC). The OS remains in English and the optimized
+   Korean letter layer becomes active. No distinct practice mode is needed.
+3. Run `taja --lang ko` (default optimized Atreus Korean layout).
+4. When finished, tap LOWER → LANG again to restore the English layout.
+   Return to the aligned English state before using normal LANG to switch
+   to Korean. Do not press LANG directly while practicing: it toggles both
+   the OS input source and the firmware layout.
 
 The old `--lang cham` practice mode in taja is for older firmware only.
 

@@ -12,20 +12,26 @@ static void press(uint16_t kc) {
     assert(!key(kc, true));
     assert(!key(kc, false));
 }
-static void mode(bool korean_layer, bool practice, unsigned taps) {
+static void mode(bool korean_layer, unsigned taps) {
     assert(layer_state_is(_HANGUL) == korean_layer);
-    assert(ko_practice == practice);
     assert(mock_taps == taps);
+}
+static void sync_from_lower(void) {
+    mock_oneshot_layers = (uint32_t)1 << _LOWER;
+    mock_layers |= mock_oneshot_layers;
+    press(KO_SYNC);
+    assert(!layer_state_is(_LOWER));
+    assert(mock_oneshot_layers == 0);
 }
 
 int main(void) {
-    mode(false, false, 0);
+    mode(false, 0);
     // English -> Korean; plain/Shift letters go through QMK as-is.
     mock_mods = MOD_MASK_SHIFT;
     mock_weak = MOD_MASK_ALT;
     mock_oneshot = MOD_MASK_GUI;
     press(KO_LANG);
-    mode(true, false, 1);
+    mode(true, 1);
     assert(mock_tapped == KO_LANG_KEY);
     assert(mock_mods == MOD_MASK_SHIFT && mock_weak == MOD_MASK_ALT && mock_oneshot == 0);
     mock_weak = 0;
@@ -41,20 +47,17 @@ int main(void) {
     mock_mods = 0;
     assert(!key(KC_A, false));
     assert(mock_unregistered == KC_M);
-    // Korean -> practice changes only host to English; same native key layer.
-    press(KO_PRACTICE); mode(true, true, 2);
+    // Return to aligned English, then use only the firmware sync for practice.
+    press(KO_LANG); mode(false, 2);
+    sync_from_lower(); mode(true, 2);
     assert(key(KC_K, true) && key(KC_K, false));
-    // Practice -> normal Korean toggles host without changing physical keys.
-    press(KO_LANG); mode(true, false, 3);
-    // Korean -> English changes both; SYNC never changes host.
-    press(KO_LANG); mode(false, false, 4);
-    press(KO_SYNC); mode(true, false, 4);
-    press(KO_SYNC); mode(false, false, 4);
-    // English -> practice without changing input source; both exit paths.
-    press(KO_PRACTICE); mode(true, true, 4);
-    press(KO_PRACTICE); mode(false, false, 4);
-    press(KO_PRACTICE); mode(true, true, 4);
-    press(KO_SYNC); mode(false, false, 4);
+    sync_from_lower(); mode(false, 2);
+    // Normal LANG still switches both after returning from practice.
+    press(KO_LANG); mode(true, 3);
+    // SYNC corrects a desynchronized layout without touching the host.
+    sync_from_lower(); mode(false, 3);
+    sync_from_lower(); mode(true, 3);
+    press(KO_LANG); mode(false, 4);
     assert(mock_resets == 4);
-    puts("PASS: LANG/SYNC/practice, native letter and Shift passthrough, English shortcut press/release");
+    puts("PASS: LANG/LOWER+LANG sync, native letter and Shift passthrough, English shortcut press/release");
 }

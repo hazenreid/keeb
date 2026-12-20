@@ -23,13 +23,11 @@ typedef struct { struct { bool pressed; } event; struct { uint8_t count; } tap; 
 typedef uint16_t key_override_t;
 #define ko_make_basic(m,k,r) (r)
 #define pgm_read_word(p) (*(p))
-static uint32_t mock_layers = 1;
+static uint32_t mock_layers = 1, mock_oneshot_layers;
 static uint8_t mock_mods, mock_weak, mock_oneshot;
 static uint16_t mock_tapped, mock_registered, mock_unregistered;
 static unsigned mock_taps, mock_resets;
 static bool layer_state_is(uint8_t n) { return (mock_layers >> n) & 1; }
-static void layer_on(uint8_t n) { mock_layers |= (uint32_t)1 << n; }
-static void layer_off(uint8_t n) { mock_layers &= ~((uint32_t)1 << n); }
 static void layer_invert(uint8_t n) { mock_layers ^= (uint32_t)1 << n; }
 static uint8_t get_mods(void) { return mock_mods; }
 static uint8_t get_weak_mods(void) { return mock_weak; }
@@ -41,7 +39,7 @@ static void set_mods(uint8_t n) { mock_mods = n; }
 static void set_weak_mods(uint8_t n) { mock_weak = n; }
 static void send_keyboard_report(void) {}
 static void caps_word_off(void) {}
-static void reset_oneshot_layer(void) { mock_resets++; }
+static void reset_oneshot_layer(void) { mock_layers &= ~mock_oneshot_layers; mock_oneshot_layers = 0; mock_resets++; }
 static void tap_code16_delay(uint16_t k, uint16_t delay) { (void)delay; mock_tapped = k; mock_taps++; assert(!(mock_mods | mock_weak | mock_oneshot)); }
 static void tap_code16(uint16_t k) { mock_tapped = k; mock_taps++; }
 static void wait_ms(uint16_t n) { (void)n; }
