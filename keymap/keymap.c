@@ -2,7 +2,6 @@
 
 enum my_layers {
 	_BASE,
-	_HANGUL,
 	_LOWER,
 	_RAISE,
 	_ADJUST,
@@ -12,34 +11,21 @@ enum my_layers {
 #define RAISE    OSL(_RAISE)
 #define ADJUST   MO(_ADJUST)
 #define TMUX_ADJ LT(_ADJUST, KC_B) // tap: Ctrl+B (tmux prefix), hold: ADJUST
-#ifndef KO_LANG_KEY
-#define KO_LANG_KEY C(KC_SPC) // macOS: select previous input source
-#endif
+#define LANG     C(KC_SPC) // macOS: select previous input source
 #define TMUX     C(KC_B)
 
-
-enum ko_keycodes { KO_LANG = SAFE_RANGE, KO_SYNC };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	[_BASE] = LAYOUT(
 			KC_B,    KC_U,    KC_O,    KC_F,    KC_CIRC,                   KC_Z,    KC_M,    KC_L,    KC_G,    KC_V,
-			KC_R,    KC_I,    KC_E,    KC_N,    KO_LANG,                      KC_J,    KC_A,    KC_T,    KC_SPC,  KC_D,
+			KC_R,    KC_I,    KC_E,    KC_N,    LANG,                      KC_J,    KC_A,    KC_T,    KC_SPC,  KC_D,
 			KC_W,    KC_X,    KC_Y,    KC_S,    KC_AT,   _______, _______, KC_Q,    KC_H,    KC_K,    KC_C,    KC_P,
 			OS_LGUI, OS_LALT, OS_LCTL, OS_LSFT, LOWER,   KC_NO,   KC_NO,   RAISE,   OS_LSFT, OS_RCTL, OS_RALT, OS_RGUI
 			),
 
-    // Optimized native two-set: send standard HID letters to the OS IME.
-    // Space, ^, @, LANG and the two unused center keys match the base.
-    [_HANGUL] = LAYOUT(
-            KC_M    , KC_U    , KC_J    , KC_S    , KC_CIRC ,                   KC_C    , KC_A    , KC_Z    , KC_T    , KC_H    ,
-            KC_G    , KC_K    , KC_E    , KC_L    , KO_LANG ,                   KC_F    , KC_D    , KC_R    , KC_SPC  , KC_W    ,
-            KC_N    , KC_P    , KC_Y    , KC_O    , KC_AT   , _______, _______, KC_V    , KC_Q    , KC_X    , KC_B    , KC_I    ,
-            _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
-            ),
-
 	[_LOWER] = LAYOUT(
 			KC_HOME, KC_PGDN, KC_PGUP, KC_END,  DM_PLY2,                   KC_SLSH, KC_7,    KC_8,    KC_9,    KC_MINS,
-			KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KO_SYNC,                   KC_ASTR, KC_4,    KC_5,    KC_6,    KC_PLUS,
+			KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_NO,                     KC_ASTR, KC_4,    KC_5,    KC_6,    KC_PLUS,
 			KC_TAB,  KC_BSPC, KC_ESC,  KC_ENT,  DM_PLY1, _______, _______, KC_DOT,  KC_1,    KC_2,    KC_3,    KC_0,
 			_______, _______, _______, _______, _______, _______, _______, TMUX_ADJ,_______, _______, _______, _______
 			),
@@ -59,75 +45,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			),
 };
 
-// In the Korean layer, Ctrl/Alt/GUI shortcuts retain their English physical
-// positions. Ordinary unmodified and Shift-modified letters go through
-// QMK normally, preserving HID holds, repeats, and the native OS IME.
-static const uint16_t ko_shortcuts[] PROGMEM = {
-    KC_M, KC_C, KC_Z, KC_A, KC_E, KC_J, KC_R, KC_V, KC_P, KC_O, KC_I, KC_N, KC_B,
-    KC_W, KC_S, KC_X, KC_H, KC_T, KC_F, KC_G, KC_U, KC_Q, KC_D, KC_K, KC_Y, KC_L
-};
-_Static_assert(sizeof(ko_shortcuts) / sizeof(ko_shortcuts[0]) == 26, "shortcut table mismatch");
-
-static uint32_t ko_held_shortcuts;
-
-static uint8_t ko_mod_mask(void) {
-    return get_mods() | get_weak_mods() | get_oneshot_mods();
-}
-
-// The OS input-source shortcut must not inherit a held/one-shot modifier.
-// Do not consume the physical modifier itself; restore held modifiers after.
-static void ko_switch_host(void) {
-    const uint8_t mods = get_mods();
-    const uint8_t weak = get_weak_mods();
-    clear_mods();
-    clear_weak_mods();
-    clear_oneshot_mods();
-    send_keyboard_report();
-    tap_code16_delay(KO_LANG_KEY, 4);
-    set_mods(mods);
-    set_weak_mods(weak);
-    send_keyboard_report();
-    wait_ms(40);
-}
-
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    const bool pressed = record->event.pressed;
-    if (keycode == KO_LANG || keycode == KO_SYNC) {
-        if (pressed) {
-            caps_word_off();
-            if (keycode == KO_SYNC) {
-                // LOWER + LANG: consume the one-shot layer and change only
-                // the physical letter layout. The OS input stays unchanged.
-                reset_oneshot_layer();
-            }
-            layer_invert(_HANGUL);
-            if (keycode == KO_LANG) ko_switch_host();
-        }
-        return false;
-    }
-
-    if (keycode >= KC_A && keycode <= KC_Z) {
-        const uint8_t i = keycode - KC_A;
-        const uint32_t bit = (uint32_t)1 << i;
-        const uint16_t shortcut = pgm_read_word(&ko_shortcuts[i]);
-        if (!pressed && (ko_held_shortcuts & bit)) {
-            ko_held_shortcuts &= ~bit;
-            unregister_code16(shortcut);
-            return false;
-        }
-        if (pressed && layer_state_is(_HANGUL)
-            && (ko_mod_mask() & (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI))) {
-            ko_held_shortcuts |= bit;
-            register_code16(shortcut);
-            return false;
-        }
-    }
-
-    if (keycode == TMUX_ADJ && record->tap.count && pressed) {
-        tap_code16(TMUX);
-        return false;
-    }
-    return true;
+	switch (keycode) {
+		case TMUX_ADJ:
+			// LT() can only tap basic keycodes, so send Ctrl+B ourselves on tap.
+			if (record->tap.count && record->event.pressed) {
+				tap_code16(TMUX);
+				return false;
+			}
+			break;
+	}
+	return true;
 }
 
 const key_override_t del_key_override = ko_make_basic(MOD_MASK_SHIFT, KC_BSPC, KC_DEL);
