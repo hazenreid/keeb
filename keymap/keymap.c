@@ -9,8 +9,8 @@ enum my_layers {
 
 #define LOWER    OSL(_LOWER)
 #define RAISE    OSL(_RAISE)
-#define ADJUST   MO(_ADJUST)
 #define TMUX_ADJ LT(_ADJUST, KC_B) // tap: Ctrl+B (tmux prefix), hold: ADJUST
+#define LANG_ADJ LT(_ADJUST, KC_SPC) // tap: Ctrl+Space, hold: ADJUST
 #define LANG     C(KC_SPC) // macOS: select previous input source
 #define TMUX     C(KC_B)
 
@@ -18,7 +18,7 @@ enum my_layers {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	[_BASE] = LAYOUT(
 			KC_B,    KC_U,    KC_O,    KC_F,    KC_CIRC,                   KC_Z,    KC_M,    KC_L,    KC_G,    KC_V,
-			KC_R,    KC_I,    KC_E,    KC_N,    LANG,                      KC_J,    KC_A,    KC_T,    KC_SPC,  KC_D,
+			KC_R,    KC_I,    KC_E,    KC_N,    KC_0,                      KC_J,    KC_A,    KC_T,    KC_SPC,  KC_D,
 			KC_W,    KC_X,    KC_Y,    KC_S,    KC_AT,   _______, _______, KC_Q,    KC_H,    KC_K,    KC_C,    KC_P,
 			OS_LGUI, OS_LALT, OS_LCTL, OS_LSFT, LOWER,   KC_NO,   KC_NO,   RAISE,   OS_LSFT, OS_RCTL, OS_RALT, OS_RGUI
 			),
@@ -34,7 +34,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			KC_BSLS, KC_LCBR, KC_RCBR, KC_SLSH, KC_GRV,                    KC_PERC, KC_PIPE, KC_AMPR, KC_ASTR, KC_QUES,
 			KC_LT,   KC_LPRN, KC_RPRN, KC_SCLN, KC_HASH,                   KC_DLR,  KC_COLN, KC_COMM, KC_UNDS, KC_GT,
 			KC_EXLM, KC_MINS, KC_EQL,  KC_DOT,  KC_PLUS, _______, _______, KC_TILD, KC_DQT,  KC_LBRC, KC_RBRC, KC_QUOT,
-			_______, _______, _______, _______, ADJUST,  _______, _______, _______, _______, _______, _______, _______
+			_______, _______, _______, _______, LANG_ADJ,_______, _______, _______, _______, _______, _______, _______
 			),
 
 	[_ADJUST] = LAYOUT(
@@ -48,9 +48,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 	switch (keycode) {
 		case TMUX_ADJ:
-			// LT() can only tap basic keycodes, so send Ctrl+B ourselves on tap.
+		case LANG_ADJ:
+			// LT() can only tap basic keycodes; send the modified shortcut on tap.
 			if (record->tap.count && record->event.pressed) {
-				tap_code16(TMUX);
+				tap_code16(keycode == TMUX_ADJ ? TMUX : LANG);
 				return false;
 			}
 			break;
