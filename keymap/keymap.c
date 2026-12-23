@@ -26,9 +26,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			),
 
 	[_LOWER] = LAYOUT(
-			KC_HASH, KC_LBRC, KC_MINS, KC_RBRC, KC_NO,                      KC_NO,   KC_1,    KC_2,    KC_3,    KC_TILD,
+			KC_HASH, KC_LBRC, KC_MINS, KC_RBRC, KC_NO,                      KC_NO,   KC_7,    KC_8,    KC_9,    KC_TILD,
 			KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_NO,                      KC_NO,   KC_4,    KC_5,    KC_6,    KC_ASTR,
-			KC_TAB,  KC_BSPC, KC_ESC,  KC_ENT,  KC_NO,   _______, _______, KC_NO,   KC_7,    KC_8,    KC_9,    KC_0,
+			KC_TAB,  KC_BSPC, KC_ESC,  KC_ENT,  KC_NO,   _______, _______, KC_NO,   KC_1,    KC_2,    KC_3,    KC_0,
 			_______, _______, _______, _______, _______, _______, _______, TMUX_ADJ,_______, _______, _______, _______
 			),
 
