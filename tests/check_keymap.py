@@ -14,9 +14,9 @@ def layer(name):
 
 expected = {
     "_BASE": (
-        "KC_B KC_U KC_O KC_F KC_NO KC_NO KC_M KC_L KC_G KC_V "
+        "KC_B KC_U KC_O KC_F KC_NO KC_NO KC_M KC_L KC_P KC_X "
         "KC_R KC_I KC_E KC_N KC_NO KC_NO KC_A KC_T KC_SPC KC_D "
-        "KC_W KC_X KC_Y KC_S KC_NO _______ _______ KC_NO KC_H KC_K KC_C KC_P "
+        "KC_W KC_K KC_Y KC_S KC_NO _______ _______ KC_NO KC_H KC_V KC_C KC_G "
         "OS_LGUI OS_LALT OS_LCTL OS_LSFT LOWER KC_NO KC_NO RAISE OS_LSFT OS_RCTL OS_RALT OS_RGUI"
     ),
     "_LOWER": (
