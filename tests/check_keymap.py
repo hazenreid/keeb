@@ -14,9 +14,9 @@ def layer(name):
 
 expected = {
     "_BASE": (
-        "KC_B KC_U KC_O KC_F KC_NO KC_Z KC_M KC_L KC_P KC_X "
-        "KC_R KC_I KC_E KC_N KC_PERC KC_J KC_A KC_T KC_SPC KC_D "
-        "KC_W KC_K KC_Y KC_S KC_CIRC _______ _______ KC_Q KC_H KC_V KC_C KC_G "
+        "KC_B KC_U KC_O KC_F KC_CIRC KC_Z KC_M KC_L KC_P KC_X "
+        "KC_R KC_I KC_E KC_N KC_GRV KC_J KC_A KC_T KC_SPC KC_D "
+        "KC_W KC_K KC_Y KC_S KC_NO _______ _______ KC_Q KC_H KC_V KC_C KC_G "
         "OS_LGUI OS_LALT OS_LCTL OS_LSFT LOWER KC_NO KC_NO RAISE OS_LSFT OS_RCTL OS_RALT OS_RGUI"
     ),
     "_LOWER": (
@@ -26,9 +26,9 @@ expected = {
         "_______ _______ _______ _______ _______ _______ _______ TMUX_ADJ _______ _______ _______ _______"
     ),
     "_RAISE": (
-        "KC_LT KC_LCBR KC_RCBR KC_GT KC_GRV KC_TILD KC_PIPE KC_AMPR KC_SLSH KC_BSLS "
-        "KC_MINS KC_LPRN KC_RPRN KC_SCLN KC_PLUS KC_QUES KC_COLN KC_DOT KC_UNDS KC_COMM "
-        "KC_EXLM KC_HASH KC_QUOT KC_DQT KC_AT _______ _______ KC_DLR KC_EQL KC_LBRC KC_RBRC KC_ASTR "
+        "KC_HASH KC_LT KC_GT KC_MINS KC_PLUS KC_TILD KC_PIPE KC_AMPR KC_SLSH KC_BSLS "
+        "KC_QUOT KC_LPRN KC_RPRN KC_DQT KC_PERC KC_QUES KC_COLN KC_DOT KC_UNDS KC_COMM "
+        "KC_EXLM KC_LCBR KC_RCBR KC_SCLN KC_AT _______ _______ KC_DLR KC_EQL KC_LBRC KC_RBRC KC_ASTR "
         "_______ _______ _______ _______ LANG_ADJ _______ _______ _______ _______ _______ _______ _______"
     ),
     "_ADJUST": (
